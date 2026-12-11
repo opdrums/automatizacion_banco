@@ -22,9 +22,11 @@ export class HomeQuestion {
     }
 
     async menuOptionIsVisible(option: string) {
+        // Se filtra por texto y no por rol: mientras el aviso de cookies está abierto
+        // la página marca el <main> con aria-hidden y getByRole no encuentra los enlaces
         const menuOption = this.page
             .locator(HomePage.MENU_PRINCIPAL)
-            .and(this.page.getByRole("link", { name: option, exact: true }));
+            .filter({ hasText: new RegExp(`^\\s*${option.split(" ").join("\\s+")}\\s*$`) });
         await expect(menuOption).toBeVisible();
     }
 

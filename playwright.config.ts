@@ -28,7 +28,8 @@ export default defineConfig({
     trace: 'on-first-retry',
     headless: true,
     screenshot: 'on',
-    video: 'on',
+    /** Por defecto Playwright reduce el video a 800x450; se graba al tamaño real del viewport */
+    video: { mode: 'on', size: { width: 1280, height: 720 } },
   },
 
   /* Configurar proyectos para los principales navegadores */
